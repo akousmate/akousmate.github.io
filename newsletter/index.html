@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Newsletter · Akousmate</title>
+<meta name="description" content="Inscrivez-vous à la newsletter d'Akousmate : sessions d'écoute et concerts entre Dijon et Chalon-sur-Saône.">
+<meta property="og:title" content="La newsletter d'Akousmate">
+<meta property="og:description" content="Un à deux envois par mois pour annoncer les sessions d'écoute et les concerts.">
+<meta property="og:image" content="https://akousmate.fr/assets/img/og.jpg">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.page{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
+.page .texte{padding-block:clamp(32px,6vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:clamp(24px,4vw,64px);display:flex;flex-direction:column}
+.page figure{margin:0;background:#BAB2A8;overflow:hidden}
+.page figure img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.page .formulaire{margin-top:32px;max-width:520px}
+.page .pied-page{margin-top:auto;padding-top:48px;font-size:14px;color:var(--gris)}
+@media(max-width:760px){.page{grid-template-columns:1fr}.page figure{height:36vh;order:-1}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="texte">
+    <a class="logo" href="../" aria-label="Akousmate, accueil">
+      <img class="clair" src="../assets/img/logo-horizontal.svg" alt="Akousmate" width="600" height="122">
+      <img class="sombre" src="../assets/img/logo-horizontal-papier.svg" alt="" width="600" height="122">
+    </a>
+    <p class="etiquette" style="margin-top:clamp(40px,9vh,110px);margin-bottom:0">la newsletter <span>une à deux fois par mois</span></p>
+    <h1 style="margin-top:18px;max-width:9em">être prévenu·e des prochains rendez-vous</h1>
+    <hr class="filet">
+    <p class="lead">Sessions d’écoute, acousmonium, concerts spatialisés entre Dijon et Chalon‑sur‑Saône. Désinscription en un clic.</p>
+    <form class="formulaire" id="form-lettre" novalidate>
+      <label for="email">votre adresse e-mail</label>
+      <input type="email" id="email" name="EMAIL" autocomplete="email" placeholder="nom@exemple.fr" required>
+      <input class="piege" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="locale" value="fr">
+      <button class="btn" type="submit">s’inscrire</button>
+      <p class="retour" id="retour" role="status"></p>
+      <p class="petit">Votre adresse ne sert qu’à envoyer la newsletter d’Akousmate (envoi par Brevo). Un mail de confirmation vous sera envoyé&nbsp;: pensez à vérifier vos indésirables.</p>
+    </form>
+    <p class="pied-page"><a href="../">akousmate.fr</a> · <a href="https://www.instagram.com/akousmate/">@akousmate</a></p>
+  </div>
+  <figure>
+    <img src="../assets/img/hero-arden.webp" alt="Enceinte Tannoy Arden en 3D sur fond grège." width="1000" height="1600">
+  </figure>
+</main>
+<script>
+{
+  const form=document.getElementById('form-lettre');
+  const out=document.getElementById('retour');
+  const ACTION='https://15cdc458.sibforms.com/serve/MUIFACy-2IDqhAUBktFXum9otj3oqPOtWV5iJoce7lpMJtmUPmeLPm98bPRuZDy-kDHfahytn-UBo65vd_HQO7KrOD5xGRNEW2IVzV5ww8bnfp1Y0DYutZaGu4BEfcWPdkRXwQf9nRlF02xO9FdcOxEhn9B7eHQfNmU4FMaIRE_865zb1q7d57v4h6JHZII2LXyXJQKukIlPraIzRQ==';
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const email=form.EMAIL.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){out.textContent='Cette adresse ne semble pas valide.';form.EMAIL.focus();return}
+    const btn=form.querySelector('button');btn.disabled=true;out.textContent='Envoi…';
+    try{
+      await fetch(ACTION,{method:'POST',mode:'no-cors',body:new FormData(form)});
+      form.reset();
+      out.textContent='Merci. Pour finir, cliquez sur le lien que nous venons de vous envoyer par mail (pensez à vérifier vos indésirables).';
+    }catch(err){
+      out.innerHTML='L’envoi n’a pas abouti. Réessayez, ou inscrivez-vous <a href="'+ACTION+'">sur cette page</a>.';
+    }finally{btn.disabled=false}
+  });
+}
+</script>
+</body>
+</html>
