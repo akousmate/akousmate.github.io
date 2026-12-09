@@ -111,7 +111,10 @@
     </div>
     <div class="figures">
       <figure style="margin:0">
-        <img src="assets/img/session.webp" alt="Visualisation 3D d’une salle de session : deux enceintes Tannoy, une platine et un ampli face à des assises dessinées en traits." width="1600" height="855" loading="lazy">
+        <video class="boucle" autoplay muted loop playsinline preload="metadata" poster="assets/video/boucle-session-poster.webp" width="1280" height="720" aria-label="Visualisation 3D animée d’une session : deux enceintes Tannoy, une platine qui tourne et un ampli, face aux assises.">
+          <source src="assets/video/boucle-session.webm" type="video/webm">
+          <source src="assets/video/boucle-session.mp4" type="video/mp4">
+        </video>
       </figure>
       <figure style="margin:0">
         <img src="assets/img/invite.webp" alt="Visualisation 3D : la personne invitée assise dans un fauteuil, face au système." width="900" height="1414" loading="lazy">
@@ -285,6 +288,8 @@
       out.innerHTML='L’envoi n’a pas abouti. Réessayez, ou inscrivez-vous <a href="'+ACTION+'">sur cette page</a>.';
     }finally{btn.disabled=false}
   });
+  const vid=document.querySelector('video.boucle');
+  if(vid&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){vid.removeAttribute('autoplay');vid.pause()}
   const car=document.getElementById('carrousel');
   const pas=d=>{const w=car.querySelector('.diapo').getBoundingClientRect().width+16;car.scrollBy({left:d*w,behavior:'smooth'})};
   document.getElementById('prec').addEventListener('click',()=>pas(-1));
