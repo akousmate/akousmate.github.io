@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Inscription confirmée · Akousmate</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.merci{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
+.merci .texte{padding-block:clamp(32px,6vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:clamp(24px,4vw,64px);display:flex;flex-direction:column;gap:0}
+.merci .logo{margin-bottom:auto}
+.merci h1{margin-top:clamp(48px,10vh,120px);max-width:8em}
+.merci figure{margin:0;background:#BAB2A8;overflow:hidden}
+.merci figure img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.merci .liens{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.merci .pied-merci{margin-top:auto;padding-top:48px;font-size:14px;color:var(--gris)}
+@media(max-width:760px){.merci{grid-template-columns:1fr}.merci figure{height:44vh;order:-1}.merci h1{margin-top:32px}}
+</style>
+</head>
+<body>
+<main class="merci">
+  <div class="texte">
+    <a class="logo" href="../" aria-label="Akousmate, accueil">
+      <img class="clair" src="../assets/img/logo-horizontal.svg" alt="Akousmate" width="600" height="122">
+      <img class="sombre" src="../assets/img/logo-horizontal-papier.svg" alt="" width="600" height="122">
+    </a>
+    <p class="etiquette" style="margin-top:clamp(48px,10vh,120px);margin-bottom:0">la newsletter</p>
+    <h1 style="margin-top:18px">inscription confirmée</h1>
+    <hr class="filet">
+    <p class="lead">Merci. Vous recevrez nos annonces une à deux fois par mois&nbsp;: la prochaine arrive avant la session du 15 janvier, <em>Meddle</em> de Pink Floyd à Dijon.</p>
+    <p>Pour que nos mails ne finissent pas en indésirables, ajoutez contact@akousmate.fr à vos contacts.</p>
+    <div class="liens">
+      <a class="btn" href="https://www.instagram.com/akousmate/">suivre @akousmate sur Instagram</a>
+      <a class="btn contour" href="../">découvrir l’association</a>
+    </div>
+    <p class="pied-merci">Akousmate, association loi 1901 · Dijon · Chalon‑sur‑Saône</p>
+  </div>
+  <figure>
+    <img src="../assets/img/hero-arden.webp" alt="Enceinte Tannoy Arden en 3D sur fond grège." width="1000" height="1600">
+  </figure>
+</main>
+</body>
+</html>
